@@ -1,0 +1,237 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Materials - {{ module.title }}</title>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;600;700&family=Playfair+Display:wght@700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --sage: #b8e0d2;
+            --lavender: #eac4d5;
+            --deep-sage: #5d8a7b;
+            --glass: rgba(255, 255, 255, 0.9);
+            --text-dark: #2c3e50;
+            --text-light: #7f8c8d;
+        }
+
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Plus Jakarta Sans', sans-serif;
+            background: linear-gradient(135deg, #f7fcf9 0%, #fcf3f7 100%);
+            margin: 0;
+            padding: 40px 20px;
+            color: var(--text-dark);
+            min-height: 100vh;
+            line-height: 1.6;
+        }
+
+        .main-wrapper {
+            max-width: 800px;
+            margin: auto;
+            animation: fadeIn 0.8s ease-out;
+        }
+
+        .header {
+            text-align: center;
+            margin-bottom: 40px;
+        }
+
+        h1 {
+            font-family: 'Playfair Display', serif;
+            color: var(--deep-sage);
+            font-size: 2rem;
+            margin: 0 0 10px 0;
+        }
+
+        .module-info {
+            color: var(--text-light);
+            font-size: 1rem;
+        }
+
+        .materials-section {
+            background: var(--glass);
+            backdrop-filter: blur(10px);
+            padding: 40px;
+            border-radius: 30px;
+            box-shadow: 0 15px 35px rgba(0,0,0,0.05);
+            border: 1px solid rgba(255,255,255,0.7);
+        }
+
+        .material-item {
+            background: white;
+            padding: 20px;
+            border-radius: 15px;
+            margin-bottom: 15px;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.05);
+            border-left: 4px solid var(--sage);
+        }
+
+        .material-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-start;
+            margin-bottom: 10px;
+        }
+
+        .material-title {
+            font-size: 1.1rem;
+            font-weight: 700;
+            color: var(--text-dark);
+            margin: 0;
+        }
+
+        .material-type {
+            background: var(--lavender);
+            color: white;
+            padding: 4px 12px;
+            border-radius: 20px;
+            font-size: 0.8rem;
+            font-weight: 600;
+            text-transform: uppercase;
+        }
+
+        .material-content {
+            color: var(--text-light);
+            margin: 10px 0;
+            line-height: 1.5;
+        }
+
+        .material-file {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            background: #f8f9fa;
+            padding: 8px 12px;
+            border-radius: 8px;
+            text-decoration: none;
+            color: var(--deep-sage);
+            font-size: 0.9rem;
+            font-weight: 600;
+            margin-top: 10px;
+        }
+
+        .material-file:hover {
+            background: var(--sage);
+            color: white;
+        }
+
+        .no-materials {
+            text-align: center;
+            padding: 60px 20px;
+            color: var(--text-light);
+        }
+
+        .no-materials p {
+            font-size: 1.1rem;
+            margin-bottom: 20px;
+        }
+
+        .upload-btn {
+            display: inline-block;
+            background: var(--lavender);
+            color: white;
+            padding: 12px 24px;
+            border-radius: 25px;
+            text-decoration: none;
+            font-weight: 700;
+            transition: all 0.3s ease;
+        }
+
+        .upload-btn:hover {
+            background: #d9b1c3;
+            transform: translateY(-2px);
+            box-shadow: 0 10px 20px rgba(234, 196, 213, 0.4);
+        }
+
+        .back-link {
+            display: inline-block;
+            margin-top: 30px;
+            color: var(--deep-sage);
+            text-decoration: none;
+            font-weight: 600;
+            font-size: 1rem;
+            transition: all 0.3s ease;
+        }
+
+        .back-link:hover {
+            color: var(--text-dark);
+            transform: translateX(-5px);
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        @media (max-width: 600px) {
+            .main-wrapper {
+                padding: 20px;
+            }
+            .materials-section {
+                padding: 30px 20px;
+            }
+            h1 {
+                font-size: 1.8rem;
+            }
+            .material-header {
+                flex-direction: column;
+                gap: 10px;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="main-wrapper">
+        <div class="header">
+            <h1>Module Materials</h1>
+            <div class="module-info">{{ module.title }} • {{ module.course.title }}</div>
+        </div>
+
+        <div class="materials-section">
+            {% if materials %}
+                {% for material in materials %}
+                    <div class="material-item">
+                        <div class="material-header">
+                            <h3 class="material-title">{{ material.title }}</h3>
+                            <span class="material-type">{{ material.get_material_type_display }}</span>
+                        </div>
+                        
+                        {% if material.description %}
+                            <div class="material-content">{{ material.description }}</div>
+                        {% endif %}
+                        
+                        {% if material.content %}
+                            <div class="material-content">
+                                <strong>Content:</strong> {{ material.content|truncatewords:50 }}
+                            </div>
+                        {% endif %}
+                        
+                        {% if material.file %}
+                            <a href="{{ material.file.url }}" target="_blank" class="material-file">
+                                📎 {{ material.file.name|slice:"-50:" }}
+                            </a>
+                        {% endif %}
+                    </div>
+                {% endfor %}
+            {% else %}
+                <div class="no-materials">
+                    <p>No materials uploaded yet for this module.</p>
+                    <a href="{% url 'courses:upload_material' module.pk %}" class="upload-btn">Upload First Material</a>
+                </div>
+            {% endif %}
+        </div>
+
+        <div style="text-align: center;">
+            <a href="{% url 'courses:edit_course' module.course.pk %}" class="back-link">
+                ← Back to Course Editor
+            </a>
+        </div>
+    </div>
+
+</body>
+</html>

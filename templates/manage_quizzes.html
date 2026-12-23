@@ -1,0 +1,290 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Manage Quizzes</title>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;600;700&family=Playfair+Display:wght@700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --sage: #b8e0d2;
+            --lavender: #eac4d5;
+            --deep-sage: #5d8a7b;
+            --glass: rgba(255, 255, 255, 0.9);
+            --text-dark: #2c3e50;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Plus Jakarta Sans', sans-serif;
+            background: linear-gradient(135deg, #f7fcf9 0%, #fcf3f7 100%);
+            padding: 40px 20px;
+            color: var(--text-dark);
+            min-height: 100vh;
+        }
+
+        .container {
+            max-width: 1100px;
+            margin: 0 auto;
+            animation: fadeIn 0.8s ease-out;
+        }
+
+        .header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 40px;
+            flex-wrap: wrap;
+            gap: 20px;
+        }
+
+        h1 {
+            font-family: 'Playfair Display', serif;
+            color: var(--deep-sage);
+            font-size: 2.5rem;
+        }
+
+        .create-btn {
+            background: linear-gradient(135deg, var(--lavender), #e8a8c8);
+            color: white;
+            padding: 12px 25px;
+            border-radius: 50px;
+            text-decoration: none;
+            font-weight: 600;
+            transition: 0.3s;
+            box-shadow: 0 8px 15px rgba(234, 196, 213, 0.3);
+        }
+
+        .create-btn:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 12px 25px rgba(234, 196, 213, 0.4);
+        }
+
+        .stats {
+            background: white;
+            padding: 20px;
+            border-radius: 15px;
+            margin-bottom: 30px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.02);
+            display: flex;
+            gap: 40px;
+            flex-wrap: wrap;
+        }
+
+        .stat-item h3 {
+            font-size: 0.9rem;
+            color: #7f8c8d;
+            margin-bottom: 5px;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        .stat-item .value {
+            font-size: 2rem;
+            font-weight: 700;
+            color: var(--deep-sage);
+        }
+
+        .quizzes-grid {
+            display: grid;
+            gap: 20px;
+        }
+
+        .quiz-card {
+            background: white;
+            padding: 25px;
+            border-radius: 15px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.02);
+            transition: all 0.3s ease;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .quiz-card:hover {
+            box-shadow: 0 10px 30px rgba(0,0,0,0.08);
+            transform: translateY(-2px);
+            border-left: 5px solid var(--sage);
+        }
+
+        .quiz-info h3 {
+            margin: 0 0 8px 0;
+            color: var(--text-dark);
+            font-size: 1.2rem;
+        }
+
+        .quiz-info p {
+            margin: 3px 0;
+            color: #7f8c8d;
+            font-size: 0.9rem;
+        }
+
+        .quiz-meta {
+            display: flex;
+            gap: 15px;
+            margin-top: 10px;
+            flex-wrap: wrap;
+        }
+
+        .badge {
+            display: inline-block;
+            padding: 4px 12px;
+            border-radius: 50px;
+            font-size: 0.8rem;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+
+        .badge-quiz { background: #e3f2fd; color: #1976d2; }
+        .badge-exam { background: #fff3e0; color: #f57c00; }
+
+        .quiz-actions {
+            display: flex;
+            gap: 10px;
+        }
+
+        .action-btn {
+            padding: 10px 16px;
+            border: none;
+            border-radius: 10px;
+            text-decoration: none;
+            font-weight: 600;
+            font-size: 0.85rem;
+            cursor: pointer;
+            transition: 0.3s;
+            display: inline-flex;
+            align-items: center;
+            gap: 5px;
+        }
+
+        .btn-view {
+            background: #e8f5e9;
+            color: #2e7d32;
+            border: 1px solid #81c784;
+        }
+
+        .btn-view:hover {
+            background: #2e7d32;
+            color: white;
+        }
+
+        .btn-edit {
+            background: #f3e5f5;
+            color: #6a1b9a;
+            border: 1px solid #ce93d8;
+        }
+
+        .btn-edit:hover {
+            background: #6a1b9a;
+            color: white;
+        }
+
+        .btn-delete {
+            background: #ffebee;
+            color: #c62828;
+            border: 1px solid #ef5350;
+        }
+
+        .btn-delete:hover {
+            background: #c62828;
+            color: white;
+        }
+
+        .empty-state {
+            text-align: center;
+            padding: 60px 20px;
+            background: rgba(255,255,255,0.5);
+            border-radius: 20px;
+            border: 2px dashed var(--sage);
+        }
+
+        .empty-state-icon {
+            font-size: 4rem;
+            margin-bottom: 20px;
+        }
+
+        .empty-state h3 {
+            color: var(--text-dark);
+            margin-bottom: 10px;
+        }
+
+        .empty-state p {
+            color: #7f8c8d;
+            margin-bottom: 25px;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        @media (max-width: 768px) {
+            h1 { font-size: 1.8rem; }
+            .header { flex-direction: column; align-items: flex-start; }
+            .quiz-card { flex-direction: column; align-items: flex-start; gap: 15px; }
+            .quiz-actions { width: 100%; }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <h1>📝 Manage Quizzes</h1>
+            <a href="{% url 'quizzes:create_quiz' %}" class="create-btn">+ Create Quiz</a>
+        </div>
+
+        {% if messages %}
+            {% for message in messages %}
+                <div style="background: {% if message.tags == 'success' %}#e8f5e9{% else %}#fff3e0{% endif %}; padding: 15px; border-radius: 10px; margin-bottom: 20px; border-left: 4px solid {% if message.tags == 'success' %}#4caf50{% else %}#ff9800{% endif %};">
+                    {{ message }}
+                </div>
+            {% endfor %}
+        {% endif %}
+
+        {% if total_quizzes > 0 %}
+            <div class="stats">
+                <div class="stat-item">
+                    <h3>Total Quizzes</h3>
+                    <div class="value">{{ total_quizzes }}</div>
+                </div>
+            </div>
+
+            <div class="quizzes-grid">
+                {% for quiz in quizzes %}
+                    <div class="quiz-card">
+                        <div class="quiz-info">
+                            <h3>{{ quiz.title }}</h3>
+                            <p>{{ quiz.topic }}</p>
+                            <div class="quiz-meta">
+                                <span class="badge {% if quiz.is_exam %}badge-exam{% else %}badge-quiz{% endif %}">
+                                    {% if quiz.is_exam %}Exam{% else %}Quiz{% endif %}
+                                </span>
+                                <span style="color: #7f8c8d; font-size: 0.85rem;">{{ quiz.questions.count }} Questions</span>
+                                <span style="color: #7f8c8d; font-size: 0.85rem;">Created: {{ quiz.created_at|date:"M d, Y" }}</span>
+                            </div>
+                        </div>
+                        <div class="quiz-actions">
+                            <a href="{% url 'quizzes:quiz_details' quiz.pk %}" class="action-btn btn-view">👁️ View</a>
+                       
+                            <a href="{% url 'quizzes:delete_quiz' quiz.pk %}" class="action-btn btn-delete" onclick="return confirm('Delete this quiz?')">🗑️ Delete</a>
+                        </div>
+                    </div>
+                {% endfor %}
+            </div>
+        {% else %}
+            <div class="empty-state">
+                <div class="empty-state-icon">📚</div>
+                <h3>No Quizzes Yet</h3>
+                <p>Create your first quiz to get started</p>
+                <a href="{% url 'quizzes:create_quiz' %}" class="create-btn">+ Create Quiz</a>
+            </div>
+        {% endif %}
+    </div>
+</body>
+</html>

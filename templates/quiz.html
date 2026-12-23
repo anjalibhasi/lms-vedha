@@ -1,0 +1,237 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Vedha | {{ quiz.title }}</title>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;600;700&family=Playfair+Display:wght@700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --sage: #b8e0d2;
+            --lavender: #eac4d5;
+            --deep-sage: #5d8a7b;
+            --soft-bg: #f7fcf9;
+            --glass: rgba(255, 255, 255, 0.9);
+            --text-dark: #2c3e50;
+        }
+
+        body {
+            font-family: 'Plus Jakarta Sans', sans-serif;
+            background: linear-gradient(135deg, var(--soft-bg) 0%, #fcf3f7 100%);
+            margin: 0;
+            padding: 40px 20px;
+            color: var(--text-dark);
+            min-height: 100vh;
+        }
+
+        .quiz-container {
+            max-width: 850px;
+            margin: auto;
+            animation: fadeIn 0.8s ease-out;
+        }
+
+        header {
+            text-align: center;
+            margin-bottom: 50px;
+        }
+
+        h1 {
+            font-family: 'Playfair Display', serif;
+            color: var(--deep-sage);
+            font-size: 2.5rem;
+            margin-bottom: 10px;
+        }
+
+        .exam-badge {
+            display: inline-block;
+            background: var(--lavender);
+            color: white;
+            padding: 5px 15px;
+            border-radius: 50px;
+            font-size: 0.8rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        /* Question Card Styling */
+        .question-card {
+            background: var(--glass);
+            backdrop-filter: blur(10px);
+            padding: 40px;
+            margin-bottom: 30px;
+            border-radius: 30px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.03);
+            border: 1px solid rgba(255, 255, 255, 0.7);
+            transition: transform 0.3s ease;
+        }
+
+        .question-card:hover {
+            transform: translateY(-5px);
+        }
+
+        .question-number {
+            color: var(--lavender);
+            font-weight: 800;
+            font-size: 1.1rem;
+            margin-bottom: 10px;
+            display: block;
+        }
+
+        .question-text {
+            font-size: 1.2rem;
+            font-weight: 600;
+            line-height: 1.5;
+            margin-bottom: 25px;
+        }
+
+        /* Custom Radio Buttons */
+        .options-grid {
+            display: grid;
+            gap: 15px;
+        }
+
+        .option-label {
+            display: block;
+            position: relative;
+            padding: 18px 25px 18px 55px;
+            background: white;
+            border: 2px solid #f0f0f0;
+            border-radius: 18px;
+            cursor: pointer;
+            font-weight: 500;
+            transition: all 0.3s ease;
+        }
+
+        .option-label:hover {
+            border-color: var(--sage);
+            background: #fbfcfc;
+        }
+
+        .option-label input {
+            position: absolute;
+            opacity: 0;
+            cursor: pointer;
+        }
+
+        /* The Custom Checkmark */
+        .checkmark {
+            position: absolute;
+            top: 50%;
+            left: 20px;
+            transform: translateY(-50%);
+            height: 22px;
+            width: 22px;
+            background-color: #eee;
+            border-radius: 50%;
+            transition: all 0.3s;
+        }
+
+        .option-label input:checked ~ .checkmark {
+            background-color: var(--deep-sage);
+            box-shadow: 0 0 10px rgba(93, 138, 123, 0.4);
+        }
+
+        .option-label input:checked {
+            border-color: var(--deep-sage);
+        }
+
+        .option-label:has(input:checked) {
+            border-color: var(--deep-sage);
+            background: #f4faf8;
+        }
+
+        /* Submit Button */
+        .submit-container {
+            text-align: center;
+            padding-top: 30px;
+        }
+
+        .submit-btn {
+            background: var(--deep-sage);
+            color: white;
+            padding: 18px 60px;
+            border: none;
+            border-radius: 20px;
+            font-size: 1.1rem;
+            font-weight: 700;
+            cursor: pointer;
+            transition: all 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+            box-shadow: 0 10px 25px rgba(93, 138, 123, 0.2);
+        }
+
+        .submit-btn:hover {
+            transform: scale(1.05);
+            background: #4a6e62;
+            box-shadow: 0 15px 30px rgba(93, 138, 123, 0.3);
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        @media (max-width: 600px) {
+            .question-card { padding: 25px; }
+            h1 { font-size: 1.8rem; }
+        }
+    </style>
+</head>
+<body>
+
+<div class="quiz-container">
+    <header>
+        <span class="exam-badge">{% if is_exam %}Final Exam{% else %}Knowledge Check{% endif %}</span>
+        <h1>{{ quiz.title }}</h1>
+        <p style="color: #7f8c8d;">Please select the most appropriate answer for each question.</p>
+    </header>
+
+    <form method="post" action="{% if is_exam %}{% url 'quizzes:submit_exam' %}{% else %}{% url 'quizzes:submit_quiz' %}{% endif %}">
+        {% csrf_token %}
+
+        {% for q in questions %}
+            <div class="question-card">
+                <span class="question-number">Question {{ forloop.counter }}</span>
+                <div class="question-text">{{ q.text }}</div>
+                
+                <div class="options-grid">
+                    <label class="option-label">
+                        <input type="radio" name="q_{{ q.id }}" value="A" required>
+                        <span class="checkmark"></span>
+                        <strong>A.</strong> {{ q.option_a }}
+                    </label>
+
+                    <label class="option-label">
+                        <input type="radio" name="q_{{ q.id }}" value="B">
+                        <span class="checkmark"></span>
+                        <strong>B.</strong> {{ q.option_b }}
+                    </label>
+
+                    <label class="option-label">
+                        <input type="radio" name="q_{{ q.id }}" value="C">
+                        <span class="checkmark"></span>
+                        <strong>C.</strong> {{ q.option_c }}
+                    </label>
+
+                    <label class="option-label">
+                        <input type="radio" name="q_{{ q.id }}" value="D">
+                        <span class="checkmark"></span>
+                        <strong>D.</strong> {{ q.option_d }}
+                    </label>
+                </div>
+            </div>
+        {% endfor %}
+
+        <div class="submit-container">
+            <button type="submit" class="submit-btn">
+                Complete {% if is_exam %}Exam{% else %}Quiz{% endif %}
+            </button>
+            <p style="margin-top: 20px; font-size: 0.85rem; color: #95a5a6;">
+                Review your answers before submitting. Good luck!
+            </p>
+        </div>
+    </form>
+</div>
+
+</body>
+</html>

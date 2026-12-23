@@ -1,0 +1,266 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Vedha AI | Doubt Clearing</title>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;600&family=Playfair+Display:wght@700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --sage: #b8e0d2;
+            --lavender: #eac4d5;
+            --deep-sage: #5d8a7b;
+            --text-dark: #34495e;
+            --bg-gradient: linear-gradient(135deg, #f7fcf9 0%, #fcf3f7 100%);
+        }
+
+        body {
+            margin: 0;
+            font-family: 'Plus Jakarta Sans', sans-serif;
+            background: var(--bg-gradient);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+        }
+
+        /* Chat Container */
+        .chat-container {
+            width: 450px;
+            height: 700px;
+            background: rgba(255, 255, 255, 0.9);
+            backdrop-filter: blur(15px);
+            border-radius: 30px;
+            box-shadow: 0 20px 50px rgba(0, 0, 0, 0.08);
+            display: flex;
+            flex-direction: column;
+            border: 1px solid rgba(255, 255, 255, 0.6);
+            overflow: hidden;
+            animation: containerSlide 0.8s cubic-bezier(0.16, 1, 0.3, 1);
+        }
+
+        /* Header */
+        .chat-header {
+            background: var(--glass);
+            padding: 25px;
+            text-align: center;
+            border-bottom: 1px solid #f0f0f0;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .header-title {
+            font-family: 'Playfair Display', serif;
+            font-size: 22px;
+            color: var(--deep-sage);
+            margin: 0;
+        }
+
+        .header-status {
+            font-size: 12px;
+            color: #7db9b6;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            font-weight: 600;
+        }
+
+        /* Messages */
+        .chat-body {
+            flex: 1;
+            padding: 25px;
+            overflow-y: auto;
+            display: flex;
+            flex-direction: column;
+            scrollbar-width: thin;
+            scrollbar-color: var(--sage) transparent;
+        }
+
+        /* Message bubbles */
+        .bot, .user {
+            margin: 12px 0;
+            padding: 14px 20px;
+            max-width: 80%;
+            border-radius: 20px;
+            font-size: 15px;
+            line-height: 1.5;
+            animation: slideUp 0.4s ease;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.02);
+        }
+
+        .bot {
+            background: white;
+            color: var(--text-dark);
+            align-self: flex-start;
+            border-bottom-left-radius: 5px;
+            border: 1px solid #f0f0f0;
+        }
+
+        .user {
+            background: linear-gradient(135deg, var(--deep-sage), var(--sage));
+            color: white;
+            align-self: flex-end;
+            border-bottom-right-radius: 5px;
+        }
+
+        /* Loading Dots Animation */
+        .loading {
+            padding: 15px 25px;
+            background: white;
+            font-weight: 600;
+            color: var(--lavender);
+            display: flex;
+            gap: 5px;
+        }
+        
+        .dot { width: 6px; height: 6px; background: var(--lavender); border-radius: 50%; animation: pulse 1.4s infinite ease-in-out; }
+        .dot:nth-child(2) { animation-delay: 0.2s; }
+        .dot:nth-child(3) { animation-delay: 0.4s; }
+
+        @keyframes pulse { 0%, 80%, 100% { transform: scale(0); } 40% { transform: scale(1); } }
+
+        /* Input area */
+        .chat-footer {
+            display: flex;
+            padding: 20px 25px;
+            background: white;
+            gap: 12px;
+            align-items: center;
+        }
+
+        .chat-footer input {
+            flex: 1;
+            padding: 15px 20px;
+            border-radius: 15px;
+            border: 2px solid #f7f7f7;
+            background: #fcfcfc;
+            outline: none;
+            font-family: inherit;
+            transition: 0.3s;
+        }
+
+        .chat-footer input:focus {
+            border-color: var(--sage);
+            background: white;
+        }
+
+        .chat-footer button {
+            background: var(--deep-sage);
+            border: none;
+            color: white;
+            width: 50px;
+            height: 50px;
+            border-radius: 15px;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: 0.3s;
+            box-shadow: 0 8px 15px rgba(93, 138, 123, 0.2);
+        }
+
+        .chat-footer button:hover {
+            transform: translateY(-2px);
+            background: #4a6e62;
+        }
+
+        /* Animations */
+        @keyframes containerSlide { from { opacity: 0; transform: translateY(40px); } to { opacity: 1; transform: translateY(0); } }
+        @keyframes slideUp { from { opacity: 0; transform: translateY(15px); } to { opacity: 1; transform: translateY(0); } }
+    </style>
+</head>
+
+<body>
+
+<div class="chat-container">
+    <div class="chat-header">
+        <span class="header-status">Online • Vedha AI</span>
+        <h2 class="header-title">Learning Assistant</h2>
+    </div>
+
+    <div class="chat-body" id="chatBody">
+        <div class="bot">Welcome to Vedha. I am your specialized AI tutor. How can I assist your studies today? 📚</div>
+    </div>
+
+    <div class="chat-footer">
+        <input type="text" id="userInput" placeholder="Ask a doubt..." autocomplete="off">
+        <button onclick="sendMessage()">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><line x1="22" y1="2" x2="11" y2="13"></line><polygon points="22 2 15 22 11 13 2 9 22 2"></polygon></svg>
+        </button>
+    </div>
+</div>
+
+<script>
+const csrfToken = document.querySelector('[name=csrfmiddlewaretoken]')?.value || '';
+
+async function sendMessage() {
+    const input = document.getElementById("userInput");
+    const msg = input.value.trim();
+    if (!msg) return;
+
+    const chat = document.getElementById("chatBody");
+
+    // User Message
+    const userDiv = document.createElement("div");
+    userDiv.className = "user";
+    userDiv.textContent = msg;
+    chat.appendChild(userDiv);
+
+    input.value = "";
+    chat.scrollTop = chat.scrollHeight;
+
+    // Elegant Loading State
+    const loadingDiv = document.createElement("div");
+    loadingDiv.className = "bot loading";
+    loadingDiv.id = "loading";
+    loadingDiv.innerHTML = '<div class="dot"></div><div class="dot"></div><div class="dot"></div>';
+    chat.appendChild(loadingDiv);
+    chat.scrollTop = chat.scrollHeight;
+
+    try {
+        const response = await fetch('/student/chatbot/ask/', {
+            method: 'POST',
+            headers: {
+                'Content-Type': 'application/x-www-form-urlencoded',
+                'X-CSRFToken': csrfToken
+            },
+            body: `question=${encodeURIComponent(msg)}`
+        });
+
+        loadingDiv.remove();
+
+        if (!response.ok) throw new Error(`Server error: ${response.status}`);
+
+        const data = await response.json();
+
+        if (data.response) {
+            const botDiv = document.createElement("div");
+            botDiv.className = "bot";
+            botDiv.textContent = data.response;
+            chat.appendChild(botDiv);
+        } else {
+            throw new Error(data.error || "No response");
+        }
+    } catch (err) {
+        loadingDiv.remove();
+        const errorDiv = document.createElement("div");
+        errorDiv.className = "bot";
+        errorDiv.style.borderLeft = "4px solid #eac4d5";
+        errorDiv.textContent = "I encountered a brief connection issue. Could you please repeat that?";
+        chat.appendChild(errorDiv);
+    }
+
+    chat.scrollTop = chat.scrollHeight;
+}
+
+document.getElementById("userInput").addEventListener("keypress", (e) => {
+    if (e.key === "Enter") {
+        e.preventDefault();
+        sendMessage();
+    }
+});
+</script>
+
+</body>
+</html>

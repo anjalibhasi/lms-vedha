@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Teacher Dashboard</title>
+<style>
+body{font-family:Arial;background:#e8f5e9;}
+.container{
+    display:grid;
+    grid-template-columns:repeat(2,1fr);
+    gap:20px;
+    padding:30px;
+}
+.card{
+    background:white;
+    padding:30px;
+    border-radius:10px;
+    text-align:center;
+    font-size:18px;
+    box-shadow:0 8px 15px rgba(0,0,0,.2);
+}
+</style>
+</head>
+<body>
+<h2 align="center">Teacher Dashboard</h2>
+<div class="container">
+
+<div class="card"><a href="{% url 'quizzes:manage_quizzes' %}">📝 Manage Quizzes</a></div>
+<div class="card">📈 View Student Progress</div>
+<div class="card" onclick="location.href='/teacher/courses/'">
+    📚 My Courses
+</div>
+<div class="card" onclick="location.href='/teacher/courses/create/'">
+    🎓 Create New Course
+</div>
+</div>
+</body>
+</html>

@@ -1,0 +1,207 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Student Registration</title>
+    <link href="https://fonts.googleapis.com/css2?family=Quicksand:wght@400;600&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --bg-pastel: #fdfcfb;
+            --accent-soft: #b8e0d2; /* Pastel Sage */
+            --accent-deep: #7db9b6;
+            --secondary-pastel: #eac4d5; /* Pastel Pink/Lavender */
+            --text-dark: #445a58;
+            --glass-white: rgba(255, 255, 255, 0.9);
+        }
+
+        body {
+            background-color: var(--bg-pastel);
+            /* Soft mesh gradient background */
+            background-image: 
+                radial-gradient(at 0% 0%, hsla(161,63%,90%,1) 0, transparent 50%), 
+                radial-gradient(at 100% 100%, hsla(334,45%,90%,1) 0, transparent 50%);
+            font-family: 'Quicksand', sans-serif;
+            margin: 0;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            color: var(--text-dark);
+        }
+
+        .form-container {
+            background: var(--glass-white);
+            backdrop-filter: blur(8px);
+            width: 400px;
+            padding: 40px;
+            border-radius: 30px;
+            box-shadow: 0 15px 35px rgba(0,0,0,0.05);
+            text-align: center;
+            border: 1px solid rgba(255, 255, 255, 0.6);
+            animation: containerAppear 0.7s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+        }
+
+        @keyframes containerAppear {
+            from { opacity: 0; transform: scale(0.9); }
+            to { opacity: 1; transform: scale(1); }
+        }
+
+        .header-img {
+            width: 100px;
+            margin-bottom: 10px;
+            animation: float 4s ease-in-out infinite;
+        }
+
+        @keyframes float {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-10px); }
+        }
+
+        h2 {
+            color: var(--accent-deep);
+            font-weight: 700;
+            margin-bottom: 30px;
+            letter-spacing: -0.5px;
+        }
+
+        /* Input Styling */
+        input[type="text"], input[type="email"], input[type="password"] {
+            width: 100%;
+            padding: 14px 18px;
+            margin: 12px 0;
+            border: 2px solid #f0f0f0;
+            background: #fff;
+            border-radius: 14px;
+            box-sizing: border-box;
+            font-size: 15px;
+            font-family: inherit;
+            transition: all 0.3s ease;
+        }
+
+        input:focus {
+            outline: none;
+            border-color: var(--accent-soft);
+            background: #f9fffdfc;
+            box-shadow: 0 5px 15px rgba(184, 224, 210, 0.3);
+        }
+
+        /* Gender Group Customization */
+        .gender-group {
+            margin: 20px 0;
+            padding: 15px;
+            background: #f8faf9;
+            border-radius: 14px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .gender-group label {
+            font-size: 14px;
+            font-weight: 600;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            gap: 5px;
+        }
+
+        input[type="radio"] {
+            accent-color: var(--accent-deep);
+            transform: scale(1.1);
+        }
+
+        /* Button Styling */
+        button {
+            width: 100%;
+            padding: 16px;
+            margin: 25px 0 15px;
+            background: linear-gradient(135deg, var(--accent-deep), #66a3a0);
+            color: white;
+            border: none;
+            border-radius: 14px;
+            font-size: 16px;
+            font-weight: 700;
+            cursor: pointer;
+            transition: all 0.3s;
+            box-shadow: 0 10px 20px rgba(125, 185, 182, 0.3);
+        }
+
+        button:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 15px 25px rgba(125, 185, 182, 0.4);
+        }
+
+        /* Link Styling */
+        .login-link {
+            margin-top: 20px;
+            font-size: 14px;
+        }
+
+        .login-link a {
+            color: var(--accent-deep);
+            text-decoration: none;
+            font-weight: 700;
+            padding-bottom: 2px;
+            border-bottom: 2px solid transparent;
+            transition: 0.3s;
+        }
+
+        .login-link a:hover {
+            border-bottom-color: var(--accent-soft);
+        }
+
+        /* Error Message Styling */
+        .error-message {
+            background: #fff0f0;
+            color: #d64545;
+            padding: 12px;
+            border-radius: 12px;
+            margin-bottom: 20px;
+            border-left: 4px solid #d64545;
+            font-size: 13px;
+            text-align: left;
+        }
+    </style>
+</head>
+<body>
+
+<div class="form-container">
+    <img src="https://cdn-icons-png.flaticon.com/512/3468/3468192.png" alt="Registration Icon" class="header-img">
+    
+    <h2>Create Student Account</h2>
+
+    {% if messages %}
+        {% for message in messages %}
+            {% if message.tags == 'error' %}
+                <div class="error-message">
+                    <strong>Notice:</strong> {{ message }}
+                </div>
+            {% endif %}
+        {% endfor %}
+    {% endif %}
+
+    <form method="post">
+        {% csrf_token %}
+        <input name="name" type="text" placeholder="Full Name" required>
+        <input name="email" type="email" placeholder="Email Address" required>
+        <input name="password" type="password" placeholder="Create Password" required>
+
+        <div class="gender-group">
+            <label><input type="radio" name="gender" value="Male" required> Male</label>
+            <label><input type="radio" name="gender" value="Female"> Female</label>
+            <label><input type="radio" name="gender" value="Other"> Other</label>
+        </div>
+
+        <input name="domain" type="text" placeholder="Domain (e.g. Web Development)" required>
+
+        <button type="submit">Complete Registration</button>
+    </form>
+
+    <div class="login-link">
+        Already part of the community? <a href="{% url 'student_login' %}">Login here</a>
+    </div>
+</div>
+
+</body>
+</html>

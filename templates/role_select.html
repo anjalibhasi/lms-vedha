@@ -1,0 +1,152 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Select Your Role</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --bg-color: #f0f4f8;
+            --card-bg: #ffffff;
+            --primary-pastel: #7db9b6; /* Soft Teal */
+            --secondary-pastel: #aee2ff; /* Sky Blue */
+            --text-main: #4a4a4a;
+            --text-muted: #888888;
+            --transition: all 0.3s cubic-bezier(0.25, 0.8, 0.25, 1);
+        }
+
+        body {
+            background-color: var(--bg-color);
+            /* Soft gradient background */
+            background: linear-gradient(135deg, #fdfcfb 0%, #e2d1c3 100%);
+            font-family: 'Inter', sans-serif;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            margin: 0;
+            color: var(--text-main);
+        }
+
+        .box {
+            background: var(--card-bg);
+            width: 380px;
+            padding: 40px;
+            border-radius: 24px;
+            box-shadow: 0 20px 40px rgba(0,0,0,0.05);
+            text-align: center;
+            animation: slideUp 0.8s ease-out;
+        }
+
+        h2 {
+            margin-bottom: 8px;
+            font-weight: 600;
+            color: #333;
+        }
+
+        p {
+            font-size: 0.9rem;
+            color: var(--text-muted);
+            margin-bottom: 30px;
+        }
+
+        .role-container {
+            display: flex;
+            flex-direction: column;
+            gap: 15px;
+        }
+
+        /* Styling the links to look like buttons */
+        .role-link {
+            text-decoration: none;
+            display: block;
+        }
+
+        button {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 12px;
+            background: #fff;
+            color: var(--text-main);
+            padding: 16px;
+            width: 100%;
+            border: 2px solid #f0f0f0;
+            border-radius: 12px;
+            font-size: 1rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: var(--transition);
+        }
+
+        /* Student Button Specific */
+        .btn-student:hover {
+            border-color: #ffcfd2;
+            background: #fff5f5;
+            transform: translateY(-3px);
+            box-shadow: 0 4px 12px rgba(255, 207, 210, 0.4);
+        }
+
+        /* Teacher Button Specific */
+        .btn-teacher:hover {
+            border-color: #b9f3e4;
+            background: #f0fffb;
+            transform: translateY(-3px);
+            box-shadow: 0 4px 12px rgba(185, 243, 228, 0.4);
+        }
+
+        .icon {
+            width: 24px;
+            height: 24px;
+        }
+
+        /* Animations */
+        @keyframes slideUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        /* Subtle footer */
+        .footer-text {
+            margin-top: 25px;
+            font-size: 0.75rem;
+            color: #bbb;
+        }
+    </style>
+</head>
+<body>
+
+<div class="box">
+    <img src="https://cdn-icons-png.flaticon.com/512/3449/3449692.png" alt="Login Illustration" style="width: 80px; margin-bottom: 20px;">
+    
+    <h2>Welcome Back</h2>
+    <p>Please select your role to continue</p>
+
+    <div class="role-container">
+        <a href="/login/student" class="role-link">
+            <button class="btn-student">
+                <img src="https://cdn-icons-png.flaticon.com/512/3135/3135810.png" class="icon" alt="student">
+                Student Portal
+            </button>
+        </a>
+
+        <a href="/login/teacher" class="role-link">
+            <button class="btn-teacher">
+                <img src="https://cdn-icons-png.flaticon.com/512/1995/1995539.png" class="icon" alt="teacher">
+                Faculty Login
+            </button>
+        </a>
+    </div>
+
+    <div class="footer-text">Secure Access • Educational Portal 2024</div>
+</div>
+
+</body>
+</html>

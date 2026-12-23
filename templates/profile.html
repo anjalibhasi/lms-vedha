@@ -1,0 +1,320 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>My Profile - {{ student.name }}</title>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;600;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --sage: #b8e0d2;
+            --lavender: #eac4d5;
+            --deep-sage: #5d8a7b;
+            --text-main: #34495e;
+            --glass: rgba(255, 255, 255, 0.9);
+        }
+
+        body {
+            background: linear-gradient(135deg, #f7fcf9 0%, #fcf3f7 100%);
+            font-family: 'Plus Jakarta Sans', sans-serif;
+            margin: 0;
+            padding: 40px 20px;
+            color: var(--text-main);
+            min-height: 100vh;
+        }
+
+        .container {
+            max-width: 1000px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: 350px 1fr;
+            gap: 30px;
+            animation: fadeIn 0.8s ease-out;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        /* Profile Left Sidebar */
+        .profile-sidebar {
+            background: var(--glass);
+            backdrop-filter: blur(10px);
+            padding: 40px 30px;
+            border-radius: 30px;
+            box-shadow: 0 15px 35px rgba(0,0,0,0.05);
+            border: 1px solid rgba(255, 255, 255, 0.6);
+            text-align: center;
+            height: fit-content;
+            position: sticky;
+            top: 40px;
+        }
+
+        .avatar-container {
+            position: relative;
+            width: 120px;
+            height: 120px;
+            margin: 0 auto 20px;
+        }
+
+        .profile-avatar {
+            width: 100%;
+            height: 100%;
+            border-radius: 50%;
+            border: 4px solid var(--sage);
+            object-fit: cover;
+            background: #fff;
+        }
+
+        .badge {
+            position: absolute;
+            bottom: 5px;
+            right: 5px;
+            background: var(--lavender);
+            width: 30px;
+            height: 30px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border: 3px solid white;
+            font-size: 14px;
+        }
+
+        h1 {
+            font-size: 1.5rem;
+            color: var(--deep-sage);
+            margin: 10px 0 5px;
+        }
+
+        .subtitle {
+            font-size: 0.9rem;
+            color: #7f8c8d;
+            margin-bottom: 30px;
+        }
+
+        .info-block {
+            text-align: left;
+            margin-top: 25px;
+        }
+
+        .info-row {
+            margin-bottom: 18px;
+            padding-bottom: 8px;
+            border-bottom: 1px solid #f0f0f0;
+        }
+
+        .info-row strong {
+            display: block;
+            font-size: 0.75rem;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            color: var(--lavender);
+            margin-bottom: 4px;
+        }
+
+        .info-row span {
+            font-weight: 600;
+            font-size: 0.95rem;
+        }
+
+        /* Courses Right Section */
+        .courses-section {
+            background: transparent;
+        }
+
+        .section-header {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            margin-bottom: 25px;
+        }
+
+        .section-header h2 {
+            font-size: 1.8rem;
+            color: var(--deep-sage);
+            margin: 0;
+        }
+
+        .course-list {
+            display: grid;
+            gap: 20px;
+        }
+
+        .course-item {
+            background: white;
+            padding: 25px;
+            border-radius: 20px;
+            display: flex;
+            align-items: center;
+            gap: 20px;
+            box-shadow: 0 10px 25px rgba(0,0,0,0.03);
+            transition: all 0.3s ease;
+            border: 1px solid transparent;
+        }
+
+        .course-item:hover {
+            transform: translateX(10px);
+            border-color: var(--sage);
+            box-shadow: 0 15px 30px rgba(184, 224, 210, 0.3);
+        }
+
+        .course-icon {
+            width: 60px;
+            height: 60px;
+            background: #f8faf9;
+            border-radius: 15px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.5rem;
+        }
+
+        .course-details {
+            flex-grow: 1;
+        }
+
+        .course-details h3 {
+            margin: 0 0 5px;
+            font-size: 1.1rem;
+            color: var(--text-main);
+        }
+
+        .course-meta {
+            font-size: 0.85rem;
+            color: #95a5a6;
+            display: flex;
+            gap: 15px;
+        }
+
+        .status-pill {
+            padding: 4px 12px;
+            border-radius: 20px;
+            font-size: 0.75rem;
+            font-weight: 700;
+            text-transform: uppercase;
+        }
+
+        .status-active { background: #e6f7f1; color: #2d6a4f; }
+        .status-draft { background: #fff0f0; color: #a4161a; }
+
+        /* Buttons */
+        .btn-group {
+            display: flex;
+            gap: 15px;
+            margin-top: 30px;
+        }
+
+        .back-btn {
+            flex: 1;
+            padding: 12px 20px;
+            background: var(--deep-sage);
+            color: white;
+            text-decoration: none;
+            border-radius: 12px;
+            text-align: center;
+            font-weight: 600;
+            font-size: 0.9rem;
+            transition: 0.3s;
+        }
+
+        .back-btn:hover {
+            background: #4a6e62;
+            transform: translateY(-2px);
+            box-shadow: 0 8px 15px rgba(93, 138, 123, 0.3);
+        }
+
+        .no-courses {
+            background: white;
+            padding: 60px;
+            border-radius: 30px;
+            text-align: center;
+            color: #95a5a6;
+        }
+
+        @media (max-width: 850px) {
+            .container { grid-template-columns: 1fr; }
+            .profile-sidebar { position: static; }
+        }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <div class="profile-sidebar">
+        <div class="avatar-container">
+            <img src="https://api.dicebear.com/7.x/avataaars/svg?seed={{ student.name }}" class="profile-avatar" alt="Avatar">
+            <div class="badge">🎓</div>
+        </div>
+        
+        <h1>{{ student.name }}</h1>
+        <p class="subtitle">Vedha Student Scholar</p>
+
+        <div class="info-block">
+            <div class="info-row">
+                <strong>Email Address</strong>
+                <span>{{ student.email }}</span>
+            </div>
+            
+            <div class="info-row">
+                <strong>Gender</strong>
+                <span>{{ student.gender|default:"Not specified" }}</span>
+            </div>
+            
+            <div class="info-row">
+                <strong>Domain</strong>
+                <span>{{ student.domain|default:"General Learning" }}</span>
+            </div>
+            
+            <div class="info-row">
+                <strong>Member Since</strong>
+                <span>{{ student.registration_date|date:"M Y" }}</span>
+            </div>
+        </div>
+
+        <div class="btn-group">
+            <a href="{% url 'courses:course_list' %}" class="back-btn">Browse More</a>
+        </div>
+    </div>
+
+    <div class="courses-section">
+        <div class="section-header">
+            <h2>Enrolled Courses</h2>
+        </div>
+
+        {% if enrollments %}
+            <div class="course-list">
+                {% for enrollment in enrollments %}
+                    <div class="course-item">
+                        <div class="course-icon">📘</div>
+                        <div class="course-details">
+                            <h3>{{ enrollment.course.title }}</h3>
+                            <div class="course-meta">
+                                <span>📍 {{ enrollment.course.domain|default:"General" }}</span>
+                                <span>📊 {{ enrollment.course.difficulty|capfirst }}</span>
+                                <span>📅 {{ enrollment.enrolled_at|date:"d M Y" }}</span>
+                            </div>
+                        </div>
+                        <div>
+                            {% if enrollment.course.is_published %}
+                                <span class="status-pill status-active">Active</span>
+                            {% else %}
+                                <span class="status-pill status-draft">Draft</span>
+                            {% endif %}
+                        </div>
+                    </div>
+                {% endfor %}
+            </div>
+        {% else %}
+            <div class="no-courses">
+                <img src="https://cdn-icons-png.flaticon.com/512/7486/7486744.png" width="80" style="opacity: 0.5; margin-bottom: 20px;">
+                <p>It looks quiet here... <br>Start your learning journey today!</p>
+                <a href="{% url 'courses:course_list' %}" class="back-btn" style="display: inline-block; margin-top: 15px;">Explore Courses</a>
+            </div>
+        {% endif %}
+    </div>
+</div>
+
+</body>
+</html>

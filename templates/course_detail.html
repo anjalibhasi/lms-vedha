@@ -1,0 +1,280 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Vedha | {{ course.title }}</title>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;600;700&family=Playfair+Display:wght@700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --sage: #b8e0d2;
+            --lavender: #eac4d5;
+            --deep-sage: #5d8a7b;
+            --glass: rgba(255, 255, 255, 0.9);
+            --text-dark: #2c3e50;
+        }
+
+        body {
+            font-family: 'Plus Jakarta Sans', sans-serif;
+            background: linear-gradient(135deg, #f7fcf9 0%, #fcf3f7 100%);
+            margin: 0;
+            padding: 40px 20px;
+            color: var(--text-dark);
+            min-height: 100vh;
+        }
+
+        .container {
+            max-width: 900px;
+            margin: auto;
+            background: var(--glass);
+            backdrop-filter: blur(10px);
+            padding: 50px;
+            border-radius: 30px;
+            box-shadow: 0 20px 50px rgba(0,0,0,0.05);
+            border: 1px solid rgba(255, 255, 255, 0.6);
+        }
+
+        h1 {
+            font-family: 'Playfair Display', serif;
+            color: var(--deep-sage);
+            font-size: 2.8rem;
+            margin-bottom: 10px;
+            text-align: center;
+        }
+
+        .course-meta {
+            color: #7f8c8d;
+            font-size: 1rem;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            gap: 15px;
+            flex-wrap: wrap;
+            margin-bottom: 20px;
+        }
+
+        .badge {
+            background: var(--lavender);
+            color: white;
+            padding: 6px 14px;
+            border-radius: 20px;
+            font-size: 0.8rem;
+            font-weight: 700;
+            text-transform: uppercase;
+        }
+
+        .progress-section {
+            background: #fff;
+            padding: 25px;
+            border-radius: 20px;
+            margin: 30px 0;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.02);
+        }
+
+        .progress-bar {
+            background: #f0f0f0;
+            border-radius: 50px;
+            height: 14px;
+            overflow: hidden;
+            margin: 12px 0;
+        }
+
+        .progress-fill {
+            height: 100%;
+            background: linear-gradient(90deg, var(--sage), var(--deep-sage));
+            width: {{ progress }}%;
+            transition: width 1s ease-in-out;
+        }
+
+        .btn-container {
+            text-align: center;
+            margin: 35px 0;
+        }
+
+        .action-btn {
+            display: inline-block;
+            padding: 16px 50px;
+            color: white;
+            text-decoration: none;
+            border-radius: 50px;
+            font-weight: 600;
+            font-size: 1.1rem;
+            transition: all 0.3s ease;
+            border: none;
+            cursor: pointer;
+            box-shadow: 0 10px 25px rgba(0,0,0,0.08);
+        }
+
+        .enroll-btn {
+            background: var(--deep-sage);
+        }
+
+        .enroll-btn:hover {
+            background: #4a6e62;
+            transform: translateY(-3px);
+        }
+
+        .continue-btn {
+            background: var(--lavender);
+        }
+
+        .continue-btn:hover {
+            background: #d9b1c3;
+            transform: translateY(-3px);
+        }
+
+        .unenroll-btn {
+            background: none;
+            border: none;
+            color: #e74c3c;
+            font-size: 0.95rem;
+            cursor: pointer;
+            text-decoration: underline;
+            margin-top: 15px;
+        }
+
+        h2 {
+            color: var(--deep-sage);
+            border-bottom: 2px solid var(--sage);
+            display: inline-block;
+            padding-bottom: 8px;
+            margin: 50px 0 30px;
+        }
+
+        .module {
+            background: white;
+            padding: 30px;
+            margin-bottom: 25px;
+            border-radius: 20px;
+            border-left: 6px solid var(--sage);
+            transition: all 0.3s;
+        }
+
+        .module:hover {
+            box-shadow: 0 12px 30px rgba(0,0,0,0.05);
+            transform: translateY(-4px);
+        }
+
+        .locked-notice {
+            background: #fdf2f2;
+            color: #c0392b;
+            padding: 16px;
+            border-radius: 12px;
+            text-align: center;
+            font-weight: 500;
+            margin-top: 20px;
+        }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <div class="course-header">
+        <h1>{{ course.title }}</h1>
+        <div class="course-meta">
+            <span>🌿 {{ course.domain }}</span>
+            <span>•</span>
+            <span>📊 {{ course.difficulty|title }}</span>
+            <span class="badge">{{ enrolled_count }} enrolled</span>
+        </div>
+        <p style="margin-top: 25px; line-height: 1.7; color: #555;">{{ course.description }}</p>
+    </div>
+
+    {% if enrollment %}
+        <!-- Enrolled state -->
+        <div class="progress-section">
+            <div style="display: flex; justify-content: space-between; margin-bottom: 12px; font-weight: 600;">
+                <span>Your Progress</span>
+                <span style="color: var(--deep-sage);">{{ progress }}%</span>
+            </div>
+            <div class="progress-bar">
+                <div class="progress-fill" style="width: {{ progress }}%"></div>
+            </div>
+            <p style="text-align: center; color: var(--deep-sage); margin-top: 12px;">
+                Keep going — you're doing amazing! 🌱
+            </p>
+        </div>
+
+        <div class="btn-container">
+            <a href="{% url 'courses:course_detail' course.pk %}" class="action-btn continue-btn">
+                Continue Learning
+            </a>
+        </div>
+
+        <form method="post" action="{% url 'courses:unenroll' course.pk %}" style="text-align: center;">
+            {% csrf_token %}
+            <button type="submit" class="unenroll-btn" onclick="return confirm('Are you sure you want to leave this course?');">
+                Withdraw from course
+            </button>
+        </form>
+
+    {% else %}
+        <!-- Not enrolled state -->
+        <div class="btn-container">
+            <form method="post" action="{% url 'courses:enroll_course' course.pk %}" style="display: inline;">
+                {% csrf_token %}
+                <button type="submit" class="action-btn enroll-btn">
+                    Enroll Now
+                </button>
+            </form>
+        </div>
+
+        <p style="text-align: center; color: #888; font-size: 0.95rem; margin-top: 15px;">
+            Join now to unlock all materials, track progress, and earn a certificate.
+        </p>
+    {% endif %}
+
+    <h2>Curriculum</h2>
+
+    {% if modules %}
+        {% for module in modules %}
+            <div class="module">
+                <div style="display: flex; justify-content: space-between; align-items: flex-start;">
+                    <div>
+                        <span style="color: var(--lavender); font-weight: 700; font-size: 0.95rem;">
+                            MODULE {{ module.order }}
+                        </span>
+                        <h3 style="margin: 8px 0 10px;">{{ module.title }}</h3>
+                        <p style="color: #666; line-height: 1.6;">{{ module.description }}</p>
+                    </div>
+                    <span style="font-size: 2rem; opacity: 0.7;">📖</span>
+                </div>
+
+                {% if enrollment %}
+                    {% if module.materials.exists %}
+                        <div style="margin-top: 25px;">
+                            {% for mat in module.materials.all %}
+                                <div class="material-item" style="background: #f9fafb; padding: 16px; border-radius: 12px; margin: 12px 0; display: flex; justify-content: space-between; align-items: center;">
+                                    <div>
+                                        <strong>{{ mat.title }}</strong>
+                                    </div>
+                                    <div>
+                                        {% if mat.file %}
+                                            <a href="{{ mat.file.url }}" target="_blank" style="color: var(--deep-sage); margin-right: 15px;">View</a>
+                                            <a href="{{ mat.file.url }}" download style="color: var(--deep-sage);">Download</a>
+                                        {% elif mat.content %}
+                                            <a href="{{ mat.content }}" target="_blank" style="color: var(--deep-sage);">Open</a>
+                                        {% endif %}
+                                    </div>
+                                </div>
+                            {% endfor %}
+                        </div>
+                    {% else %}
+                        <p style="color: #aaa; font-style: italic; margin-top: 20px;">Materials coming soon...</p>
+                    {% endif %}
+                {% else %}
+                    <div class="locked-notice">
+                        🔒 Enroll to access learning materials and resources
+                    </div>
+                {% endif %}
+            </div>
+        {% endfor %}
+    {% else %}
+        <div style="text-align: center; padding: 60px 20px; color: #aaa;">
+            <p>No modules published for this course yet.</p>
+        </div>
+    {% endif %}
+</div>
+
+</body>
+</html>

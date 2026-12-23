@@ -1,0 +1,259 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Vedha | Student Dashboard</title>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;600;700&family=Playfair+Display:wght@700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --sage: #b8e0d2;
+            --lavender: #eac4d5;
+            --deep-sage: #5d8a7b;
+            --glass: rgba(255, 255, 255, 0.7);
+            --text-dark: #2c3e50;
+        }
+
+        body {
+            font-family: 'Plus Jakarta Sans', sans-serif;
+            background: linear-gradient(135deg, #f7fcf9 0%, #fcf3f7 100%);
+            margin: 0;
+            display: flex;
+            min-height: 100vh;
+            color: var(--text-dark);
+        }
+
+        /* Sidebar Navigation */
+        .sidebar {
+            width: 260px;
+            background: var(--glass);
+            backdrop-filter: blur(15px);
+            border-right: 1px solid rgba(255,255,255,0.5);
+            padding: 30px 20px;
+            display: flex;
+            flex-direction: column;
+            position: fixed;
+            height: 100vh;
+            z-index: 100;
+        }
+
+        .logo {
+            font-family: 'Playfair Display', serif;
+            font-size: 2rem;
+            color: var(--deep-sage);
+            margin-bottom: 50px;
+            text-align: center;
+        }
+
+        .nav-link {
+            padding: 15px;
+            margin: 5px 0;
+            border-radius: 12px;
+            text-decoration: none;
+            color: var(--text-dark);
+            font-weight: 600;
+            transition: 0.3s;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .nav-link:hover {
+            background: var(--sage);
+            color: white;
+        }
+
+        .nav-link.active {
+            background: var(--lavender);
+            color: white;
+        }
+
+        /* Main Content */
+        .main-content {
+            margin-left: 260px;
+            padding: 40px;
+            width: 100%;
+            animation: fadeIn 1s ease-out;
+        }
+
+        header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 40px;
+        }
+
+        .welcome-text h2 {
+            font-size: 2.2rem;
+            margin: 0;
+            color: var(--deep-sage);
+        }
+
+        .welcome-text p {
+            color: #7f8c8d;
+            margin: 5px 0 0;
+        }
+
+        .profile-img {
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            border: 3px solid var(--sage);
+        }
+
+        /* Grid Layout */
+        .container {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+            gap: 25px;
+        }
+
+        /* Professional Card Styling */
+        .card {
+            background: white;
+            padding: 30px 20px;
+            border-radius: 24px;
+            text-align: left;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.03);
+            cursor: pointer;
+            transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+            border: 1px solid rgba(0,0,0,0.02);
+            display: flex;
+            flex-direction: column;
+            gap: 15px;
+        }
+
+        .card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 20px 40px rgba(0,0,0,0.08);
+            border-color: var(--sage);
+        }
+
+        .card-icon {
+            width: 60px;
+            height: 60px;
+            background: #f8faf9;
+            border-radius: 18px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.8rem;
+            transition: 0.3s;
+        }
+
+        .card:hover .card-icon {
+            background: var(--sage);
+            transform: rotate(-10deg);
+        }
+
+        .card-title {
+            font-size: 1.2rem;
+            font-weight: 700;
+            color: var(--text-dark);
+        }
+
+        .card-desc {
+            font-size: 0.9rem;
+            color: #95a5a6;
+        }
+
+        /* Category Labels */
+        .category-title {
+            grid-column: 1 / -1;
+            font-size: 1.1rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            color: var(--lavender);
+            margin-top: 20px;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        @media (max-width: 900px) {
+            .sidebar { width: 80px; padding: 30px 10px; }
+            .logo, .nav-text { display: none; }
+            .main-content { margin-left: 80px; }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="sidebar">
+        <div class="logo">Vedha</div>
+        <a href="#" class="nav-link active">🏠 <span class="nav-text">Home</span></a>
+        
+        <a href="{% url 'courses:my_certificates' %}" class="nav-link">🏆 <span class="nav-text">Certificates</span></a>
+        <a href="{% url 'student_profile' %}" class="nav-link">👤 <span class="nav-text">Profile</span></a>
+        <a href="#" class="nav-link" style="margin-top: auto; color: #e74c3c;">🚪 <span class="nav-text">Logout</span></a>
+    </div>
+
+    <div class="main-content">
+        <header>
+            <div class="welcome-text">
+                <h2>Hello, Student! 👋</h2>
+                <p>Welcome back to Vedha. Ready to learn something new today?</p>
+            </div>
+            <a href="{% url 'student_profile' %}">
+                <img src="https://api.dicebear.com/7.x/avataaars/svg?seed=Felix" class="profile-img" alt="Profile">
+            </a>
+        </header>
+
+        <div class="container">
+            <div class="category-title">Academic Portal</div>
+
+            
+
+            <div class="card" onclick="window.location.href='/student/courses/'">
+                <div class="card-icon">🏫</div>
+                <div class="card-title">Browse Courses</div>
+                <div class="card-desc">Explore new subjects and expand your knowledge.</div>
+            </div>
+
+            <div class="category-title">Assessment & AI</div>
+
+            <div class="card" onclick="window.location.href='/student/chatbot/'">
+                <div class="card-icon">🤖</div>
+                <div class="card-title">AI Chatbot</div>
+                <div class="card-desc">Your personal Vedha AI tutor is here to help 24/7.</div>
+            </div>
+
+            <div class="card" onclick="window.location.href='/student/quiz/start/'">
+                <div class="card-icon">📝</div>
+                <div class="card-title">Start Quiz</div>
+                <div class="card-desc">Quick practice sessions to test your memory.</div>
+            </div>
+
+            <div class="card" onclick="window.location.href='/student/exam/start/'">
+                <div class="card-icon">🎓</div>
+                <div class="card-title">Start Exam</div>
+                <div class="card-desc">Formal assessments and final certifications.</div>
+            </div>
+
+            <div class="category-title">Performance Analytics</div>
+
+            <div class="card" onclick="window.location.href='/student/scores/'">
+                <div class="card-icon">🏆</div>
+                <div class="card-title">My Scores</div>
+                <div class="card-desc">View your grade history and achievements.</div>
+            </div>
+
+            <div class="card" onclick="location.href='/student/progress/'">
+                <div class="card-icon">📊</div>
+                <div class="card-title">Analytics</div>
+                <div class="card-desc">Visual charts of your learning journey.</div>
+            </div>
+
+            <div class="card" onclick="location.href='/student/personalized/'">
+                <div class="card-icon">🎯</div>
+                <div class="card-title">Personalized</div>
+                <div class="card-desc">AI-generated study paths just for you.</div>
+            </div>
+        </div>
+    </div>
+
+</body>
+</html>

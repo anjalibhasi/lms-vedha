@@ -1,0 +1,227 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Vedha | Academic Records</title>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;600;700&family=Playfair+Display:wght@700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --sage: #b8e0d2;
+            --lavender: #eac4d5;
+            --deep-sage: #5d8a7b;
+            --soft-bg: #f7fcf9;
+            --glass: rgba(255, 255, 255, 0.85);
+            --text-dark: #2c3e50;
+        }
+
+        body {
+            font-family: 'Plus Jakarta Sans', sans-serif;
+            background: linear-gradient(135deg, var(--soft-bg) 0%, #fcf3f7 100%);
+            margin: 0;
+            padding: 40px 20px;
+            color: var(--text-dark);
+            min-height: 100vh;
+        }
+
+        .container {
+            max-width: 950px;
+            margin: auto;
+            animation: fadeIn 0.8s ease-out;
+        }
+
+        header {
+            text-align: center;
+            margin-bottom: 50px;
+        }
+
+        h1 {
+            font-family: 'Playfair Display', serif;
+            color: var(--deep-sage);
+            font-size: 2.5rem;
+            margin-bottom: 10px;
+        }
+
+        .subtitle {
+            color: #7f8c8d;
+            font-size: 1rem;
+        }
+
+        /* Glass Table Card */
+        .table-card {
+            background: var(--glass);
+            backdrop-filter: blur(15px);
+            border-radius: 30px;
+            padding: 20px;
+            box-shadow: 0 15px 35px rgba(0,0,0,0.05);
+            border: 1px solid rgba(255, 255, 255, 0.6);
+            overflow: hidden;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: separate;
+            border-spacing: 0;
+        }
+
+        th {
+            font-size: 0.8rem;
+            text-transform: uppercase;
+            letter-spacing: 1.5px;
+            color: var(--deep-sage);
+            padding: 20px;
+            border-bottom: 2px solid var(--sage);
+            text-align: left;
+        }
+
+        td {
+            padding: 20px;
+            border-bottom: 1px solid rgba(0,0,0,0.03);
+            font-size: 0.95rem;
+        }
+
+        tr:last-child td {
+            border-bottom: none;
+        }
+
+        tr:hover td {
+            background: rgba(184, 224, 210, 0.1);
+        }
+
+        /* Status Tags */
+        .badge {
+            padding: 6px 14px;
+            border-radius: 50px;
+            font-size: 0.75rem;
+            font-weight: 700;
+            display: inline-block;
+        }
+
+        .badge-exam {
+            background: var(--lavender);
+            color: white;
+        }
+
+        .badge-quiz {
+            background: #f0f0f0;
+            color: #7f8c8d;
+            border: 1px solid #e0e0e0;
+        }
+
+        .score-pill {
+            background: white;
+            border: 1.5px solid var(--sage);
+            color: var(--deep-sage);
+            padding: 4px 12px;
+            border-radius: 10px;
+            font-weight: 700;
+        }
+
+        /* Empty State */
+        .no-scores {
+            text-align: center;
+            padding: 60px 20px;
+            background: white;
+            border-radius: 30px;
+            border: 2px dashed var(--sage);
+        }
+
+        .back-nav {
+            text-align: center;
+            margin-top: 40px;
+        }
+
+        .back-nav a {
+            color: var(--deep-sage);
+            text-decoration: none;
+            font-weight: 700;
+            transition: 0.3s;
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .back-nav a:hover {
+            color: var(--lavender);
+            transform: translateX(-5px);
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        @media (max-width: 650px) {
+            .table-card { padding: 10px; border-radius: 20px; }
+            th { padding: 10px; font-size: 0.7rem; }
+            td { padding: 15px 10px; font-size: 0.85rem; }
+        }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <header>
+        <h1>Academic Achievement</h1>
+        <p class="subtitle">Review your progress and quiz history below.</p>
+    </header>
+
+    {% if scores %}
+        <div class="table-card">
+            <table>
+                <thead>
+                    <tr>
+                        <th>Title</th>
+                        <th>Type</th>
+                        <th>Score</th>
+                        <th>Completed</th>
+                        <th>Actions</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {% for score in scores %}
+                        <tr>
+                            <td style="font-weight: 600;">{{ score.quiz.title }}</td>
+                            <td>
+                                <span class="badge {% if score.quiz.is_exam %}badge-exam{% else %}badge-quiz{% endif %}">
+                                    {{ score.quiz.is_exam|yesno:"Exam,Quiz" }}
+                                </span>
+                            </td>
+                            <td>
+                                <span class="score-pill">
+                                    {{ score.score }} / {{ score.total_questions }}
+                                </span>
+                            </td>
+                            <td style="color: #95a5a6; font-size: 0.85rem;">
+                                {{ score.completed_at|date:"d M Y" }}
+                                <br>
+                                <span style="font-size: 0.75rem;">{{ score.completed_at|date:"H:i" }}</span>
+                            </td>
+                            <td>
+                                <a href="{% url 'quizzes:quiz_results_detail' score.id %}" 
+                                   style="background: var(--sage); color: var(--deep-sage); padding: 6px 12px; border-radius: 15px; text-decoration: none; font-size: 0.8rem; font-weight: 600; transition: 0.3s;">
+                                    👁️ View Details
+                                </a>
+                            </td>
+                        </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </div>
+    {% else %}
+        <div class="no-scores">
+            <div style="font-size: 3rem; margin-bottom: 15px;">📜</div>
+            <h3>No records found</h3>
+            <p>You haven't completed any assessments yet. Time to start learning!</p>
+        </div>
+    {% endif %}
+
+    <div class="back-nav">
+        <a href="{% url 'student_dashboard' %}">
+            <span>←</span> Back to Dashboard
+        </a>
+    </div>
+</div>
+
+</body>
+</html>

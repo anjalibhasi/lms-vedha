@@ -1,0 +1,443 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Vedha | Edit {{ course.title }}</title>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;600;700&family=Playfair+Display:wght@700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --sage: #b8e0d2;
+            --lavender: #eac4d5;
+            --deep-sage: #5d8a7b;
+            --glass: rgba(255, 255, 255, 0.9);
+            --text-dark: #2c3e50;
+        }
+
+        body {
+            font-family: 'Plus Jakarta Sans', sans-serif;
+            background: linear-gradient(135deg, #f7fcf9 0%, #fcf3f7 100%);
+            margin: 0;
+            padding: 40px 20px;
+            color: var(--text-dark);
+            min-height: 100vh;
+        }
+
+        .main-wrapper {
+            max-width: 1000px;
+            margin: auto;
+            animation: fadeIn 0.8s ease-out;
+        }
+
+        /* Course Status Header */
+        .course-hero {
+            background: var(--glass);
+            backdrop-filter: blur(10px);
+            padding: 40px;
+            border-radius: 30px;
+            box-shadow: 0 15px 35px rgba(0,0,0,0.05);
+            border: 1px solid rgba(255,255,255,0.7);
+            margin-bottom: 30px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        h1 {
+            font-family: 'Playfair Display', serif;
+            color: var(--deep-sage);
+            font-size: 2rem;
+            margin: 0 0 10px 0;
+        }
+
+        .status-pill {
+            padding: 6px 16px;
+            border-radius: 50px;
+            font-size: 0.8rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        .status-published { background: #e6f4ea; color: #1e7e34; }
+        .status-draft { background: #fff4e5; color: #b05d00; }
+
+        /* Action Buttons Grid */
+        .action-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 20px;
+            margin-bottom: 40px;
+        }
+
+        .tool-btn {
+            padding: 20px;
+            border-radius: 20px;
+            text-decoration: none;
+            text-align: center;
+            font-weight: 700;
+            transition: all 0.3s ease;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 10px;
+            border: 1px solid transparent;
+        }
+
+        .btn-ai {
+            background: white;
+            color: var(--deep-sage);
+            border: 1px solid var(--sage);
+        }
+
+        .btn-ai:hover {
+            background: var(--sage);
+            color: white;
+            transform: translateY(-5px);
+        }
+
+        .btn-publish {
+            background: var(--lavender);
+            color: white;
+        }
+
+        .btn-publish:hover {
+            background: #d9b1c3;
+            transform: translateY(-5px);
+            box-shadow: 0 10px 20px rgba(234, 196, 213, 0.4);
+        }
+
+        /* Modules Section */
+        .module-card {
+            background: white;
+            margin-bottom: 20px;
+            padding: 25px;
+            border-radius: 20px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.02);
+            transition: 0.3s;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .module-card:hover {
+            box-shadow: 0 10px 25px rgba(0,0,0,0.05);
+            border-left: 5px solid var(--sage);
+        }
+
+        .module-info h3 {
+            margin: 0 0 5px 0;
+            color: var(--text-dark);
+            font-size: 1.2rem;
+        }
+
+        .module-info p {
+            margin: 0;
+            color: #7f8c8d;
+            font-size: 0.9rem;
+        }
+
+        .module-meta {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            margin-top: 8px;
+        }
+
+        .material-indicator {
+            display: inline-flex;
+            align-items: center;
+            gap: 5px;
+            padding: 4px 10px;
+            border-radius: 12px;
+            font-size: 0.8rem;
+            font-weight: 600;
+        }
+
+        .has-materials {
+            background: #e6f7f1;
+            color: #2d6a4f;
+        }
+
+        .no-materials {
+            background: #f8f9fa;
+            color: #6c757d;
+        }
+
+        .module-actions {
+            display: flex;
+            gap: 10px;
+            align-items: center;
+        }
+
+        .edit-btn, .view-btn, .upload-btn {
+            padding: 8px 16px;
+            border-radius: 12px;
+            text-decoration: none;
+            font-weight: 600;
+            font-size: 0.85rem;
+            transition: 0.3s;
+            border: 1px solid transparent;
+            display: inline-flex;
+            align-items: center;
+            gap: 5px;
+        }
+
+        .edit-btn {
+            background: #f8fcfb;
+            color: var(--deep-sage);
+            border-color: var(--sage);
+        }
+
+        .edit-btn:hover {
+            background: var(--deep-sage);
+            color: white;
+        }
+
+        .view-btn {
+            background: #e8f4fd;
+            color: #0066cc;
+            border-color: #b3d9ff;
+        }
+
+        .view-btn:hover {
+            background: #0066cc;
+            color: white;
+        }
+
+        .upload-btn {
+            background: #f8fcfb;
+            color: var(--deep-sage);
+            border-color: var(--sage);
+        }
+
+        .upload-btn:hover {
+            background: var(--deep-sage);
+            color: white;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        /* Messages */
+        .success-message, .error-message, .warning-message, .info-message {
+            padding: 15px 20px;
+            border-radius: 15px;
+            margin-bottom: 20px;
+            font-weight: 600;
+            animation: slideIn 0.5s ease-out;
+        }
+
+        .success-message {
+            background: #e6f7f1;
+            color: #2d6a4f;
+            border-left: 4px solid #2d6a4f;
+        }
+
+        .error-message {
+            background: #fff0f0;
+            color: #a4161a;
+            border-left: 4px solid #a4161a;
+        }
+
+        .warning-message {
+            background: #fff4e5;
+            color: #b05d00;
+            border-left: 4px solid #b05d00;
+        }
+
+        .info-message {
+            background: #e8f4fd;
+            color: #0066cc;
+            border-left: 4px solid #0066cc;
+        }
+
+        @keyframes slideIn {
+            from { opacity: 0; transform: translateY(-10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="main-wrapper">
+        <div class="course-hero">
+            <div>
+                <h1>Edit Course</h1>
+                <p style="margin:0; color:#95a5a6;">{{ course.title }}</p>
+            </div>
+            <span class="status-pill {% if course.is_published %}status-published{% else %}status-draft{% endif %}">
+                • {% if course.is_published %}Published{% else %}Draft Mode{% endif %}
+            </span>
+        </div>
+
+        {% if messages %}
+            {% for message in messages %}
+                <div class="{% if message.tags == 'success' %}success-message{% elif message.tags == 'error' %}error-message{% elif message.tags == 'warning' %}warning-message{% else %}info-message{% endif %}">
+                    {{ message }}
+                </div>
+            {% endfor %}
+        {% endif %}
+
+        <div class="action-grid">
+            <a href="{% url 'courses:generate_structure' course.pk %}" class="tool-btn btn-ai">
+                <span style="font-size: 1.5rem;">🪄</span>
+                Generate AI Structure
+            </a>
+            <a href="{% url 'courses:publish_course' course.pk %}" class="tool-btn btn-publish">
+                <span style="font-size: 1.5rem;">🚀</span>
+                Publish Course
+            </a>
+        </div>
+
+        <section style="background: white; border-radius: 20px; padding: 25px; margin-bottom: 30px; box-shadow: 0 5px 15px rgba(0,0,0,0.05);">
+            <h2 style="margin-top:0;">Edit Course Details</h2>
+            <form method="post" style="display:grid; gap:12px;">
+                {% csrf_token %}
+                <input type="hidden" name="action" value="update_course">
+                <input type="text" name="title" value="{{ course.title }}" placeholder="Course title" required>
+                <textarea name="description" placeholder="Course description" required>{{ course.description }}</textarea>
+                <input type="text" name="domain" value="{{ course.domain }}" placeholder="Domain (e.g. Python Programming)" required>
+                <select name="difficulty" required>
+                    <option value="">Difficulty</option>
+                    <option value="beginner" {% if course.difficulty == 'beginner' %}selected{% endif %}>Beginner</option>
+                    <option value="intermediate" {% if course.difficulty == 'intermediate' %}selected{% endif %}>Intermediate</option>
+                    <option value="advanced" {% if course.difficulty == 'advanced' %}selected{% endif %}>Advanced</option>
+                </select>
+                <input type="text" name="estimated_duration" value="{{ course.estimated_duration }}" placeholder="Estimated duration (e.g. 4 weeks)">
+                <button type="submit" style="padding: 10px 18px; border-radius: 12px; border: none; background: var(--deep-sage); color: white; font-weight: 700;">Save Course</button>
+            </form>
+        </section>
+
+        <section style="background: white; border-radius: 20px; padding: 25px; margin-bottom: 30px; box-shadow: 0 5px 15px rgba(0,0,0,0.05);">
+            <h2 style="margin-top:0;">Add New Module</h2>
+            <form method="post" style="display:grid; gap:12px;">
+                {% csrf_token %}
+                <input type="hidden" name="action" value="add_module">
+                <input type="text" name="module_title" placeholder="Module title" required>
+                <textarea name="module_description" placeholder="Module description"></textarea>
+                <button type="submit" style="padding: 10px 18px; border-radius: 12px; border: none; background: var(--lavender); color: white; font-weight: 700;">Add Module</button>
+            </form>
+        </section>
+
+        <h2 style="font-family: 'Playfair Display', serif; color: var(--deep-sage); margin-bottom: 25px;">Curriculum Modules</h2>
+
+        {% for module in modules %}
+            <div class="module-card">
+                <div class="module-info">
+                    <h3>{{ forloop.counter }}. {{ module.title }}</h3>
+                    <p>{{ module.description|truncatewords:15 }}</p>
+                    <div class="module-meta">
+                        <span class="material-indicator {% if module.materials.exists %}has-materials{% else %}no-materials{% endif %}">
+                            {% if module.materials.exists %}
+                                📚 {{ module.materials.count }} material{{ module.materials.count|pluralize }}
+                            {% else %}
+                                📭 No materials
+                            {% endif %}
+                        </span>
+                    </div>
+                </div>
+                <div class="module-actions">
+                    <button class="edit-btn" onclick="openEditModal({{ module.pk }}, '{{ module.title|escapejs }}', '{{ module.description|escapejs }}')">
+                        ✏️ Edit
+                    </button>
+                    {% if module.materials.exists %}
+                        <a href="#" class="view-btn" onclick="viewMaterials({{ module.pk }})">
+                            👁️ View
+                        </a>
+                    {% endif %}
+                    <a href="{% url 'courses:upload_material' module.pk %}" class="upload-btn">
+                        📎 Upload
+                    </a>
+                </div>
+            </div>
+        {% empty %}
+            <div style="text-align: center; padding: 60px; background: rgba(255,255,255,0.5); border-radius: 30px; border: 2px dashed var(--sage);">
+                <p style="color: #95a5a6;">No modules added yet. Use the AI tool or add one manually.</p>
+            </div>
+        {% endfor %}
+
+        <div style="text-align: center; margin-top: 40px;">
+            <a href="{% url 'courses:teacher_courses' %}" style="color: var(--deep-sage); text-decoration: none; font-weight: 600;">
+                ← Back to My Courses
+            </a>
+        </div>
+    </div>
+
+    <!-- Edit Module Modal -->
+    <div id="editModal" class="modal" style="display: none; position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: rgba(0,0,0,0.5); z-index: 1000; align-items: center; justify-content: center;">
+        <div class="modal-content" style="background: white; padding: 30px; border-radius: 20px; max-width: 500px; width: 90%; max-height: 80vh; overflow-y: auto;">
+            <h3 style="margin-top: 0; color: var(--deep-sage);">Edit Module</h3>
+            <form id="editModuleForm" method="post">
+                {% csrf_token %}
+                <input type="hidden" name="action" value="edit_module">
+                <input type="hidden" id="editModuleId" name="module_id">
+                
+                <div style="margin-bottom: 20px;">
+                    <label for="editModuleTitle" style="display: block; font-weight: 600; margin-bottom: 8px;">Module Title *</label>
+                    <input type="text" id="editModuleTitle" name="edit_module_title" required style="width: 100%; padding: 12px; border: 2px solid #e1e8ed; border-radius: 12px; font-size: 1rem;">
+                </div>
+                
+                <div style="margin-bottom: 25px;">
+                    <label for="editModuleDescription" style="display: block; font-weight: 600; margin-bottom: 8px;">Module Description</label>
+                    <textarea id="editModuleDescription" name="edit_module_description" rows="4" style="width: 100%; padding: 12px; border: 2px solid #e1e8ed; border-radius: 12px; font-size: 1rem; resize: vertical;"></textarea>
+                </div>
+                
+                <div style="display: flex; gap: 10px; justify-content: flex-end;">
+                    <button type="button" onclick="closeEditModal()" style="padding: 10px 20px; border: 2px solid #e1e8ed; background: white; border-radius: 12px; cursor: pointer;">Cancel</button>
+                    <button type="submit" style="padding: 10px 20px; border: none; background: var(--deep-sage); color: white; border-radius: 12px; cursor: pointer; font-weight: 600;">Save Changes</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- Materials View Modal -->
+    <div id="materialsModal" class="modal" style="display: none; position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: rgba(0,0,0,0.5); z-index: 1000; align-items: center; justify-content: center;">
+        <div class="modal-content" style="background: white; padding: 30px; border-radius: 20px; max-width: 700px; width: 90%; max-height: 80vh; overflow-y: auto;">
+            <h3 style="margin-top: 0; color: var(--deep-sage);">Module Materials</h3>
+            <div id="materialsList" style="margin-top: 20px;">
+                <!-- Materials will be loaded here -->
+            </div>
+            <div style="text-align: center; margin-top: 25px;">
+                <button onclick="closeMaterialsModal()" style="padding: 10px 20px; border: 2px solid #e1e8ed; background: white; border-radius: 12px; cursor: pointer;">Close</button>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        function openEditModal(moduleId, title, description) {
+            document.getElementById('editModuleId').value = moduleId;
+            document.getElementById('editModuleTitle').value = title;
+            document.getElementById('editModuleDescription').value = description;
+            document.getElementById('editModal').style.display = 'flex';
+        }
+
+        function closeEditModal() {
+            document.getElementById('editModal').style.display = 'none';
+        }
+
+        function viewMaterials(moduleId) {
+            window.location.href = "{% url 'courses:view_module_materials' 0 %}".replace('0', moduleId);
+        }
+
+        function closeMaterialsModal() {
+            document.getElementById('materialsModal').style.display = 'none';
+        }
+
+        // Close modals when clicking outside
+        window.onclick = function(event) {
+            const editModal = document.getElementById('editModal');
+            const materialsModal = document.getElementById('materialsModal');
+            if (event.target === editModal) {
+                closeEditModal();
+            }
+            if (event.target === materialsModal) {
+                closeMaterialsModal();
+            }
+        }
+    </script>
+
+</body>
+</html>

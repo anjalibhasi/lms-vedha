@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Learning Materials</title>
+<style>
+body{background:#e8f5e9;font-family:Arial;}
+.box{
+    background:white;
+    width:80%;
+    margin:20px auto;
+    padding:20px;
+    border-radius:10px;
+}
+</style>
+</head>
+<body>
+<h2 align="center">Learning Materials</h2>
+{% for m in materials %}
+<div class="box">
+<h3>{{ m.title }}</h3>
+<p>{{ m.description }}</p>
+
+<a href="{{ m.file.url }}" download>
+    📥 Download
+</a>
+</div>
+{% endfor %}
+</body>
+</html>

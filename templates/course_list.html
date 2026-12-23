@@ -1,0 +1,210 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Vedha | Browse Courses</title>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;600;700&family=Playfair+Display:wght@700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --sage: #b8e0d2;
+            --lavender: #eac4d5;
+            --deep-sage: #5d8a7b;
+            --soft-bg: #f7fcf9;
+            --text-dark: #2c3e50;
+        }
+
+        body {
+            font-family: 'Plus Jakarta Sans', sans-serif;
+            background: linear-gradient(135deg, var(--soft-bg) 0%, #fcf3f7 100%);
+            margin: 0;
+            padding: 40px 20px;
+            color: var(--text-dark);
+            min-height: 100vh;
+        }
+
+        .header-section {
+            text-align: center;
+            max-width: 800px;
+            margin: 0 auto 50px;
+            animation: fadeInDown 0.8s ease-out;
+        }
+
+        h1 {
+            font-family: 'Playfair Display', serif;
+            font-size: 3rem;
+            color: var(--deep-sage);
+            margin-bottom: 10px;
+        }
+
+        .subtitle {
+            color: #7f8c8d;
+            font-size: 1.1rem;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+            gap: 30px;
+            padding-bottom: 50px;
+        }
+
+        .course-card {
+            background: rgba(255, 255, 255, 0.8);
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 255, 255, 0.5);
+            padding: 30px;
+            border-radius: 24px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.03);
+            cursor: pointer;
+            transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+            display: flex;
+            flex-direction: column;
+            position: relative;
+            overflow: hidden;
+            animation: fadeInUp 0.6s ease-out both;
+        }
+
+        .course-card::before {
+            content: "";
+            position: absolute;
+            top: 0; left: 0; width: 100%; height: 6px;
+            background: linear-gradient(90deg, var(--sage), var(--lavender));
+            opacity: 0;
+            transition: opacity 0.3s;
+        }
+
+        .course-card:hover {
+            transform: translateY(-12px);
+            box-shadow: 0 20px 40px rgba(0,0,0,0.08);
+            background: #fff;
+        }
+
+        .course-card:hover::before {
+            opacity: 1;
+        }
+
+        .category-chip {
+            background: var(--lavender);
+            color: white;
+            padding: 5px 12px;
+            border-radius: 50px;
+            font-size: 0.75rem;
+            font-weight: 700;
+            width: fit-content;
+            margin-bottom: 15px;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+
+        .course-card h2 {
+            font-family: 'Playfair Display', serif;
+            font-size: 1.6rem;
+            margin: 0 0 12px 0;
+            color: var(--deep-sage);
+        }
+
+        .course-description {
+            font-size: 0.95rem;
+            line-height: 1.6;
+            color: #5d6d7e;
+            margin-bottom: 20px;
+            flex-grow: 1;
+        }
+
+        .course-footer {
+            border-top: 1px solid #f0f0f0;
+            padding-top: 15px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            font-size: 0.85rem;
+            color: #95a5a6;
+        }
+
+        .difficulty-indicator {
+            display: flex;
+            align-items: center;
+            gap: 5px;
+            color: var(--deep-sage);
+            font-weight: 600;
+        }
+
+        .back-link {
+            display: block;
+            text-align: center;
+            margin-top: 50px;
+            color: var(--deep-sage);
+            text-decoration: none;
+            font-weight: 600;
+            transition: 0.3s;
+        }
+
+        .back-link:hover {
+            color: var(--lavender);
+            transform: translateX(-5px);
+        }
+
+        .empty-state {
+            grid-column: 1 / -1;
+            text-align: center;
+            padding: 100px;
+            background: white;
+            border-radius: 30px;
+            border: 2px dashed var(--sage);
+        }
+
+        /* Animations */
+        @keyframes fadeInDown {
+            from { opacity: 0; transform: translateY(-20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        @keyframes fadeInUp {
+            from { opacity: 0; transform: translateY(30px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        /* Staggered animation for cards */
+        {% for course in courses %}
+        .course-card:nth-child({{ forloop.counter }}) { animation-delay: {{ forloop.counter|add:"0.1" }}s; }
+        {% endfor %}
+    </style>
+</head>
+<body>
+
+    <div class="header-section">
+        <h1>Available Courses</h1>
+        <p class="subtitle">Explore our curated selection of knowledge and start your Vedha journey.</p>
+    </div>
+
+    <div class="container">
+        {% for course in courses %}
+            <div class="course-card" onclick="location.href='{% url 'courses:course_detail' course.pk %}'">
+                <div class="category-chip">{{ course.domain }}</div>
+                <h2>{{ course.title }}</h2>
+                <p class="course-description">{{ course.description|truncatewords:25 }}</p>
+                
+                <div class="course-footer">
+                    <div class="difficulty-indicator">
+                        <span>📊</span> {{ course.difficulty|title }}
+                    </div>
+                    <div>
+                        👤 {{ course.created_by.name }}
+                    </div>
+                </div>
+            </div>
+        {% empty %}
+            <div class="empty-state">
+                <div style="font-size: 3rem; margin-bottom: 15px;">🔍</div>
+                <h3>No courses available yet</h3>
+                <p>Our instructors are working hard to bring you new content. Check back soon!</p>
+            </div>
+        {% endfor %}
+    </div>
+
+    <a href="{% url 'student_dashboard' %}" class="back-link">← Back to Student Dashboard</a>
+
+</body>
+</html>

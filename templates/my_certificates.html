@@ -1,0 +1,300 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>My Certificates - Vedha LMS</title>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;600;700&family=Playfair+Display:wght@700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --sage: #b8e0d2;
+            --lavender: #eac4d5;
+            --deep-sage: #5d8a7b;
+            --glass: rgba(255, 255, 255, 0.9);
+            --text-dark: #2c3e50;
+            --text-light: #7f8c8d;
+        }
+
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Plus Jakarta Sans', sans-serif;
+            background: linear-gradient(135deg, #f7fcf9 0%, #fcf3f7 100%);
+            margin: 0;
+            padding: 40px 20px;
+            color: var(--text-dark);
+            min-height: 100vh;
+            line-height: 1.6;
+        }
+
+        .main-wrapper {
+            max-width: 1000px;
+            margin: auto;
+            animation: fadeIn 0.8s ease-out;
+        }
+
+        .header {
+            text-align: center;
+            margin-bottom: 40px;
+        }
+
+        h1 {
+            font-family: 'Playfair Display', serif;
+            color: var(--deep-sage);
+            font-size: 2.5rem;
+            margin: 0 0 10px 0;
+        }
+
+        .subtitle {
+            color: var(--text-light);
+            font-size: 1.1rem;
+        }
+
+        .certificates-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(350px, 1fr));
+            gap: 30px;
+            margin-bottom: 40px;
+        }
+
+        .certificate-card {
+            background: var(--glass);
+            backdrop-filter: blur(10px);
+            padding: 30px;
+            border-radius: 20px;
+            box-shadow: 0 15px 35px rgba(0,0,0,0.05);
+            border: 1px solid rgba(255,255,255,0.7);
+            transition: all 0.3s ease;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .certificate-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 4px;
+            background: linear-gradient(90deg, var(--sage), var(--lavender));
+        }
+
+        .certificate-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 20px 40px rgba(0,0,0,0.1);
+        }
+
+        .certificate-icon {
+            font-size: 3rem;
+            text-align: center;
+            margin-bottom: 20px;
+            color: var(--deep-sage);
+        }
+
+        .certificate-title {
+            font-size: 1.3rem;
+            font-weight: 700;
+            color: var(--text-dark);
+            margin-bottom: 10px;
+            text-align: center;
+        }
+
+        .certificate-course {
+            font-size: 1rem;
+            color: var(--deep-sage);
+            margin-bottom: 15px;
+            text-align: center;
+            font-weight: 600;
+        }
+
+        .certificate-details {
+            background: rgba(255,255,255,0.5);
+            padding: 15px;
+            border-radius: 12px;
+            margin-bottom: 20px;
+        }
+
+        .detail-row {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 8px;
+            font-size: 0.9rem;
+        }
+
+        .detail-label {
+            color: var(--text-light);
+            font-weight: 600;
+        }
+
+        .detail-value {
+            color: var(--text-dark);
+            font-weight: 700;
+        }
+
+        .certificate-actions {
+            display: flex;
+            gap: 10px;
+            justify-content: center;
+        }
+
+        .btn {
+            padding: 10px 20px;
+            border-radius: 25px;
+            text-decoration: none;
+            font-weight: 600;
+            font-size: 0.9rem;
+            transition: all 0.3s ease;
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            border: none;
+            cursor: pointer;
+        }
+
+        .btn-primary {
+            background: var(--lavender);
+            color: white;
+        }
+
+        .btn-primary:hover {
+            background: #d9b1c3;
+            transform: translateY(-2px);
+        }
+
+        .btn-secondary {
+            background: var(--sage);
+            color: white;
+        }
+
+        .btn-secondary:hover {
+            background: #9cc4b8;
+            transform: translateY(-2px);
+        }
+
+        .no-certificates {
+            text-align: center;
+            padding: 80px 20px;
+            background: rgba(255,255,255,0.5);
+            border-radius: 30px;
+            border: 2px dashed var(--sage);
+        }
+
+        .no-certificates h3 {
+            color: var(--text-light);
+            margin-bottom: 15px;
+            font-size: 1.5rem;
+        }
+
+        .no-certificates p {
+            color: var(--text-light);
+            margin-bottom: 25px;
+        }
+
+        .back-link {
+            display: inline-block;
+            margin-top: 30px;
+            color: var(--deep-sage);
+            text-decoration: none;
+            font-weight: 600;
+            font-size: 1rem;
+            transition: all 0.3s ease;
+        }
+
+        .back-link:hover {
+            color: var(--text-dark);
+            transform: translateX(-5px);
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        @media (max-width: 600px) {
+            .main-wrapper {
+                padding: 20px;
+            }
+            .certificates-grid {
+                grid-template-columns: 1fr;
+                gap: 20px;
+            }
+            h1 {
+                font-size: 2rem;
+            }
+            .certificate-actions {
+                flex-direction: column;
+            }
+            .btn {
+                text-align: center;
+                justify-content: center;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="main-wrapper">
+        <div class="header">
+            <h1>🏆 My Certificates</h1>
+            <div class="subtitle">Your achievements and completed courses</div>
+        </div>
+
+        {% if certificates %}
+            <div class="certificates-grid">
+                {% for certificate in certificates %}
+                    <div class="certificate-card">
+                        <div class="certificate-icon">🎓</div>
+                        <div class="certificate-title">Certificate of Completion</div>
+                        <div class="certificate-course">{{ certificate.course.title }}</div>
+                        
+                        <div class="certificate-details">
+                            <div class="detail-row">
+                                <span class="detail-label">Certificate ID:</span>
+                                <span class="detail-value">{{ certificate.certificate_id }}</span>
+                            </div>
+                            <div class="detail-row">
+                                <span class="detail-label">Grade:</span>
+                                <span class="detail-value">{{ certificate.get_grade_display }}</span>
+                            </div>
+                            <div class="detail-row">
+                                <span class="detail-label">Issued:</span>
+                                <span class="detail-value">{{ certificate.issued_at|date:"M d, Y" }}</span>
+                            </div>
+                            <div class="detail-row">
+                                <span class="detail-label">Domain:</span>
+                                <span class="detail-value">{{ certificate.course.domain }}</span>
+                            </div>
+                        </div>
+                        
+                        <div class="certificate-actions">
+                            <a href="{% url 'courses:view_certificate' certificate.certificate_id %}" class="btn btn-primary">
+                                👁️ View Certificate
+                            </a>
+                            <a href="{% url 'courses:download_certificate' certificate.certificate_id %}" class="btn btn-secondary">
+                                📥 Download PDF
+                            </a>
+                        </div>
+                    </div>
+                {% endfor %}
+            </div>
+        {% else %}
+            <div class="no-certificates">
+                <h3>No certificates yet</h3>
+                <p>You haven't completed any courses yet. Keep learning to earn your certificates!</p>
+                <a href="{% url 'courses:course_list' %}" class="btn btn-primary" style="margin-top: 15px;">
+                    📚 Browse Courses
+                </a>
+            </div>
+        {% endif %}
+
+        <div style="text-align: center;">
+            <a href="{% url 'student_dashboard' %}" class="back-link">
+                ← Back to Dashboard
+            </a>
+        </div>
+    </div>
+
+</body>
+</html>
